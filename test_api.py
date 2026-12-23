@@ -26,6 +26,9 @@ def main():
     finally:
         call('DELETE',f"/api/countries/{row['id']}")
     call('GET','/api-docs/')
+    spec=call('GET','/openapi.json')
+    assert len(spec['components']['schemas'])>=11
+    assert '/api/tours/{id}/group' in spec['paths']
     out=Path(__file__).with_name('api-results.json')
     out.write_text(json.dumps(evidence,ensure_ascii=False,indent=2),encoding='utf8')
     print('Проверено HTTP-запросов:',len(evidence))

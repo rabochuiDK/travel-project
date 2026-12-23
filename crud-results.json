@@ -1,0 +1,510 @@
+[
+  {
+    "method": "POST",
+    "path": "/api/countries",
+    "status": 201,
+    "result": {
+      "id": 6,
+      "name": "Тест 3d95c0ed",
+      "updatedAt": "2026-12-23T10:00:06.089Z",
+      "createdAt": "2026-12-23T10:00:06.089Z"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/countries/6",
+    "status": 200,
+    "result": {
+      "id": 6,
+      "name": "Тест 3d95c0ed",
+      "createdAt": "2026-12-23T10:00:06.089Z",
+      "updatedAt": "2026-12-23T10:00:06.089Z"
+    }
+  },
+  {
+    "method": "PUT",
+    "path": "/api/countries/6",
+    "status": 200,
+    "result": {
+      "id": 6,
+      "name": "Тест обновлён 3d95c0ed",
+      "createdAt": "2026-12-23T10:00:06.089Z",
+      "updatedAt": "2026-12-23T10:00:06.109Z"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/destinations",
+    "status": 201,
+    "result": {
+      "id": 4,
+      "city": "Тест 3d95c0ed",
+      "country_id": 6,
+      "updatedAt": "2026-12-23T10:00:06.115Z",
+      "createdAt": "2026-12-23T10:00:06.115Z"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/destinations/4",
+    "status": 200,
+    "result": {
+      "id": 4,
+      "city": "Тест 3d95c0ed",
+      "country_id": 6,
+      "createdAt": "2026-12-23T10:00:06.115Z",
+      "updatedAt": "2026-12-23T10:00:06.115Z"
+    }
+  },
+  {
+    "method": "PUT",
+    "path": "/api/destinations/4",
+    "status": 200,
+    "result": {
+      "id": 4,
+      "city": "Тест обновлён 3d95c0ed",
+      "country_id": 6,
+      "createdAt": "2026-12-23T10:00:06.115Z",
+      "updatedAt": "2026-12-23T10:00:06.123Z"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/tour-groups",
+    "status": 201,
+    "result": {
+      "id": 4,
+      "name": "Тест 3d95c0ed",
+      "updatedAt": "2026-12-23T10:00:06.127Z",
+      "createdAt": "2026-12-23T10:00:06.127Z",
+      "parent_id": null
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/tour-groups/4",
+    "status": 200,
+    "result": {
+      "id": 4,
+      "name": "Тест 3d95c0ed",
+      "parent_id": null,
+      "createdAt": "2026-12-23T10:00:06.127Z",
+      "updatedAt": "2026-12-23T10:00:06.127Z"
+    }
+  },
+  {
+    "method": "PUT",
+    "path": "/api/tour-groups/4",
+    "status": 200,
+    "result": {
+      "id": 4,
+      "name": "Тест обновлён 3d95c0ed",
+      "parent_id": null,
+      "createdAt": "2026-12-23T10:00:06.127Z",
+      "updatedAt": "2026-12-23T10:00:06.134Z"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/tours",
+    "status": 201,
+    "result": {
+      "id": 4,
+      "title": "Тест 3d95c0ed",
+      "days": 2,
+      "destination_id": 4,
+      "group_id": 4,
+      "updatedAt": "2026-12-23T10:00:06.139Z",
+      "createdAt": "2026-12-23T10:00:06.139Z"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/tours/4",
+    "status": 200,
+    "result": {
+      "id": 4,
+      "title": "Тест 3d95c0ed",
+      "days": 2,
+      "destination_id": 4,
+      "group_id": 4,
+      "createdAt": "2026-12-23T10:00:06.139Z",
+      "updatedAt": "2026-12-23T10:00:06.139Z"
+    }
+  },
+  {
+    "method": "PUT",
+    "path": "/api/tours/4",
+    "status": 200,
+    "result": {
+      "id": 4,
+      "title": "Тест 3d95c0ed",
+      "days": 3,
+      "destination_id": 4,
+      "group_id": 4,
+      "createdAt": "2026-12-23T10:00:06.139Z",
+      "updatedAt": "2026-12-23T10:00:06.148Z"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/price-lists",
+    "status": 201,
+    "result": {
+      "id": 4,
+      "valid_on": "2099-12-31",
+      "updatedAt": "2026-12-23T10:00:06.153Z",
+      "createdAt": "2026-12-23T10:00:06.153Z"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/price-lists/4",
+    "status": 200,
+    "result": {
+      "id": 4,
+      "valid_on": "2099-12-31",
+      "createdAt": "2026-12-23T10:00:06.153Z",
+      "updatedAt": "2026-12-23T10:00:06.153Z"
+    }
+  },
+  {
+    "method": "PUT",
+    "path": "/api/price-lists/4",
+    "status": 200,
+    "result": {
+      "id": 4,
+      "valid_on": "2099-12-31",
+      "createdAt": "2026-12-23T10:00:06.153Z",
+      "updatedAt": "2026-12-23T10:00:06.153Z"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/price-items",
+    "status": 201,
+    "result": {
+      "id": 4,
+      "price_list_id": 4,
+      "tour_id": 4,
+      "price": "100.00",
+      "updatedAt": "2026-12-23T10:00:06.199Z",
+      "createdAt": "2026-12-23T10:00:06.199Z"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/price-items/4",
+    "status": 200,
+    "result": {
+      "id": 4,
+      "price_list_id": 4,
+      "tour_id": 4,
+      "price": "100.00",
+      "createdAt": "2026-12-23T10:00:06.199Z",
+      "updatedAt": "2026-12-23T10:00:06.199Z"
+    }
+  },
+  {
+    "method": "PUT",
+    "path": "/api/price-items/4",
+    "status": 200,
+    "result": {
+      "id": 4,
+      "price_list_id": 4,
+      "tour_id": 4,
+      "price": 101,
+      "createdAt": "2026-12-23T10:00:06.199Z",
+      "updatedAt": "2026-12-23T10:00:06.208Z"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/clients",
+    "status": 201,
+    "result": {
+      "id": 4,
+      "full_name": "Тест 3d95c0ed",
+      "email": "3d95c0ed@example.com",
+      "phone": "+70000000000",
+      "updatedAt": "2026-12-23T10:00:06.212Z",
+      "createdAt": "2026-12-23T10:00:06.212Z"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/clients/4",
+    "status": 200,
+    "result": {
+      "id": 4,
+      "full_name": "Тест 3d95c0ed",
+      "email": "3d95c0ed@example.com",
+      "phone": "+70000000000",
+      "createdAt": "2026-12-23T10:00:06.212Z",
+      "updatedAt": "2026-12-23T10:00:06.212Z"
+    }
+  },
+  {
+    "method": "PUT",
+    "path": "/api/clients/4",
+    "status": 200,
+    "result": {
+      "id": 4,
+      "full_name": "Тест обновлён 3d95c0ed",
+      "email": "3d95c0ed@example.com",
+      "phone": "+70000000000",
+      "createdAt": "2026-12-23T10:00:06.212Z",
+      "updatedAt": "2026-12-23T10:00:06.221Z"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/employees",
+    "status": 201,
+    "result": {
+      "id": 4,
+      "full_name": "Тест 3d95c0ed",
+      "updatedAt": "2026-12-23T10:00:06.226Z",
+      "createdAt": "2026-12-23T10:00:06.226Z",
+      "manager_id": null
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/employees/4",
+    "status": 200,
+    "result": {
+      "id": 4,
+      "full_name": "Тест 3d95c0ed",
+      "manager_id": null,
+      "createdAt": "2026-12-23T10:00:06.226Z",
+      "updatedAt": "2026-12-23T10:00:06.226Z"
+    }
+  },
+  {
+    "method": "PUT",
+    "path": "/api/employees/4",
+    "status": 200,
+    "result": {
+      "id": 4,
+      "full_name": "Тест обновлён 3d95c0ed",
+      "manager_id": null,
+      "createdAt": "2026-12-23T10:00:06.226Z",
+      "updatedAt": "2026-12-23T10:00:06.234Z"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/bookings",
+    "status": 201,
+    "result": {
+      "booked_at": "2026-12-23T10:00:06.239Z",
+      "id": 4,
+      "client_id": 4,
+      "employee_id": 4,
+      "status": "new",
+      "updatedAt": "2026-12-23T10:00:06.239Z",
+      "createdAt": "2026-12-23T10:00:06.239Z"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/bookings/4",
+    "status": 200,
+    "result": {
+      "id": 4,
+      "client_id": 4,
+      "employee_id": 4,
+      "booked_at": "2026-12-23T10:00:06.239Z",
+      "status": "new",
+      "createdAt": "2026-12-23T10:00:06.239Z",
+      "updatedAt": "2026-12-23T10:00:06.239Z"
+    }
+  },
+  {
+    "method": "PUT",
+    "path": "/api/bookings/4",
+    "status": 200,
+    "result": {
+      "id": 4,
+      "client_id": 4,
+      "employee_id": 4,
+      "booked_at": "2026-12-23T10:00:06.239Z",
+      "status": "paid",
+      "createdAt": "2026-12-23T10:00:06.239Z",
+      "updatedAt": "2026-12-23T10:00:06.249Z"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/booking-items",
+    "status": 201,
+    "result": {
+      "id": 4,
+      "booking_id": 4,
+      "tour_id": 4,
+      "quantity": 1,
+      "unit_price": "100.00",
+      "updatedAt": "2026-12-23T10:00:06.254Z",
+      "createdAt": "2026-12-23T10:00:06.254Z"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/booking-items/4",
+    "status": 200,
+    "result": {
+      "id": 4,
+      "booking_id": 4,
+      "tour_id": 4,
+      "quantity": 1,
+      "unit_price": "100.00",
+      "createdAt": "2026-12-23T10:00:06.254Z",
+      "updatedAt": "2026-12-23T10:00:06.254Z"
+    }
+  },
+  {
+    "method": "PUT",
+    "path": "/api/booking-items/4",
+    "status": 200,
+    "result": {
+      "id": 4,
+      "booking_id": 4,
+      "tour_id": 4,
+      "quantity": 2,
+      "unit_price": "100.00",
+      "createdAt": "2026-12-23T10:00:06.254Z",
+      "updatedAt": "2026-12-23T10:00:06.263Z"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/payments",
+    "status": 201,
+    "result": {
+      "paid_at": "2026-12-23T10:00:06.267Z",
+      "id": 4,
+      "booking_id": 4,
+      "amount": "100.00",
+      "updatedAt": "2026-12-23T10:00:06.267Z",
+      "createdAt": "2026-12-23T10:00:06.267Z"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/payments/4",
+    "status": 200,
+    "result": {
+      "id": 4,
+      "booking_id": 4,
+      "amount": "100.00",
+      "paid_at": "2026-12-23T10:00:06.267Z",
+      "createdAt": "2026-12-23T10:00:06.267Z",
+      "updatedAt": "2026-12-23T10:00:06.267Z"
+    }
+  },
+  {
+    "method": "PUT",
+    "path": "/api/payments/4",
+    "status": 200,
+    "result": {
+      "id": 4,
+      "booking_id": 4,
+      "amount": 101,
+      "paid_at": "2026-12-23T10:00:06.267Z",
+      "createdAt": "2026-12-23T10:00:06.267Z",
+      "updatedAt": "2026-12-23T10:00:06.276Z"
+    }
+  },
+  {
+    "method": "PUT",
+    "path": "/api/tours/4",
+    "status": 200,
+    "result": {
+      "id": 4,
+      "title": "Тест 3d95c0ed",
+      "days": 3,
+      "destination_id": 4,
+      "group_id": 4,
+      "createdAt": "2026-12-23T10:00:06.139Z",
+      "updatedAt": "2026-12-23T10:00:06.148Z"
+    }
+  },
+  {
+    "method": "PUT",
+    "path": "/api/countries/6",
+    "status": 200,
+    "result": {
+      "id": 6,
+      "name": "Тест изменён 3d95c0ed",
+      "createdAt": "2026-12-23T10:00:06.089Z",
+      "updatedAt": "2026-12-23T10:00:06.284Z"
+    }
+  },
+  {
+    "method": "DELETE",
+    "path": "/api/payments/4",
+    "status": 204,
+    "result": ""
+  },
+  {
+    "method": "DELETE",
+    "path": "/api/booking-items/4",
+    "status": 204,
+    "result": ""
+  },
+  {
+    "method": "DELETE",
+    "path": "/api/bookings/4",
+    "status": 204,
+    "result": ""
+  },
+  {
+    "method": "DELETE",
+    "path": "/api/employees/4",
+    "status": 204,
+    "result": ""
+  },
+  {
+    "method": "DELETE",
+    "path": "/api/clients/4",
+    "status": 204,
+    "result": ""
+  },
+  {
+    "method": "DELETE",
+    "path": "/api/price-items/4",
+    "status": 204,
+    "result": ""
+  },
+  {
+    "method": "DELETE",
+    "path": "/api/price-lists/4",
+    "status": 204,
+    "result": ""
+  },
+  {
+    "method": "DELETE",
+    "path": "/api/tours/4",
+    "status": 204,
+    "result": ""
+  },
+  {
+    "method": "DELETE",
+    "path": "/api/tour-groups/4",
+    "status": 204,
+    "result": ""
+  },
+  {
+    "method": "DELETE",
+    "path": "/api/destinations/4",
+    "status": 204,
+    "result": ""
+  },
+  {
+    "method": "DELETE",
+    "path": "/api/countries/6",
+    "status": 204,
+    "result": ""
+  }
+]

@@ -7,6 +7,16 @@ def create(resource,payload):
     row=call('POST','/api/'+resource,payload)
     created.append((resource,row['id']))
     call('GET',f"/api/{resource}/{row['id']}")
+    changes={
+      'countries':{'name':'Тест обновлён '+tag},
+      'destinations':{'city':'Тест обновлён '+tag},
+      'tour-groups':{'name':'Тест обновлён '+tag},
+      'tours':{'days':3}, 'price-lists':{'valid_on':'2099-12-31'},
+      'price-items':{'price':101}, 'clients':{'full_name':'Тест обновлён '+tag},
+      'employees':{'full_name':'Тест обновлён '+tag}, 'bookings':{'status':'paid'},
+      'booking-items':{'quantity':2}, 'payments':{'amount':101}
+    }
+    call('PUT',f"/api/{resource}/{row['id']}",changes[resource])
     return row['id']
 try:
     country=create('countries',{'name':'Тест '+tag})

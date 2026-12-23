@@ -1,0 +1,30 @@
+{
+  "info": {
+    "name": "Турагентство — проверка связей",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://127.0.0.1:6868" },
+    { "key": "tourId", "value": "1" }
+  ],
+  "event": [
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "pm.test('HTTP 200', function () { pm.response.to.have.status(200); });",
+          "pm.test('Ответ в формате JSON', function () { pm.response.json(); });"
+        ]
+      }
+    }
+  ],
+  "item": [
+    { "name": "Название группы", "request": { "method": "GET", "url": "{{baseUrl}}/api/tours/{{tourId}}/groupname" } },
+    { "name": "Группа", "request": { "method": "GET", "url": "{{baseUrl}}/api/tours/{{tourId}}/group" } },
+    { "name": "Направление", "request": { "method": "GET", "url": "{{baseUrl}}/api/tours/{{tourId}}/destination" } },
+    { "name": "Страна", "request": { "method": "GET", "url": "{{baseUrl}}/api/tours/{{tourId}}/country" } },
+    { "name": "Цены", "request": { "method": "GET", "url": "{{baseUrl}}/api/tours/{{tourId}}/prices" } },
+    { "name": "Бронирования", "request": { "method": "GET", "url": "{{baseUrl}}/api/tours/{{tourId}}/bookings" } }
+  ]
+}

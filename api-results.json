@@ -1,0 +1,3123 @@
+[
+  {
+    "method": "GET",
+    "path": "/",
+    "status": 200,
+    "result": {
+      "message": "Турагентство"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/tours?size=10&page=1",
+    "status": 200,
+    "result": {
+      "count": 1,
+      "rows": [
+        {
+          "id": 1,
+          "title": "Море в Анталье",
+          "days": 7,
+          "destination_id": 1,
+          "group_id": 1,
+          "createdAt": "2026-12-23T09:22:43.405Z",
+          "updatedAt": "2026-12-23T09:22:43.405Z"
+        }
+      ]
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/tours/1/groupname",
+    "status": 200,
+    "result": [
+      {
+        "name": "Пляжные туры"
+      }
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/api/tours/1/group",
+    "status": 200,
+    "result": [
+      {
+        "id": 1,
+        "name": "Пляжные туры",
+        "parent_id": null,
+        "createdAt": "2026-12-23T09:22:43.402Z",
+        "updatedAt": "2026-12-23T09:22:43.402Z"
+      }
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/api/tours/1/destination",
+    "status": 200,
+    "result": [
+      {
+        "id": 1,
+        "city": "Анталья",
+        "country_id": 1,
+        "createdAt": "2026-12-23T09:22:43.399Z",
+        "updatedAt": "2026-12-23T09:22:43.399Z"
+      }
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/api/tours/1/country",
+    "status": 200,
+    "result": [
+      {
+        "id": 1,
+        "name": "Турция",
+        "createdAt": "2026-12-23T09:22:43.392Z",
+        "updatedAt": "2026-12-23T09:22:43.392Z"
+      }
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/api/tours/1/prices",
+    "status": 200,
+    "result": [
+      {
+        "id": 1,
+        "price_list_id": 1,
+        "tour_id": 1,
+        "price": "65000.00",
+        "createdAt": "2026-12-23T09:22:43.414Z",
+        "updatedAt": "2026-12-23T09:22:43.414Z"
+      }
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/api/tours/1/bookings",
+    "status": 200,
+    "result": [
+      {
+        "id": 1,
+        "client_id": 1,
+        "employee_id": 1,
+        "booked_at": "2026-12-23T09:22:43.422Z",
+        "status": "paid",
+        "createdAt": "2026-12-23T09:22:43.422Z",
+        "updatedAt": "2026-12-23T09:22:43.422Z"
+      }
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/api/countries",
+    "status": 201,
+    "result": {
+      "id": 5,
+      "name": "Проверка bdf464fe-8aa2-49d9-8b4a-c2793670df2f",
+      "updatedAt": "2026-12-23T10:00:05.947Z",
+      "createdAt": "2026-12-23T10:00:05.947Z"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/countries/5",
+    "status": 200,
+    "result": {
+      "id": 5,
+      "name": "Проверка bdf464fe-8aa2-49d9-8b4a-c2793670df2f",
+      "createdAt": "2026-12-23T10:00:05.947Z",
+      "updatedAt": "2026-12-23T10:00:05.947Z"
+    }
+  },
+  {
+    "method": "PUT",
+    "path": "/api/countries/5",
+    "status": 200,
+    "result": {
+      "id": 5,
+      "name": "Проверка bdf464fe-8aa2-49d9-8b4a-c2793670df2f изменено",
+      "createdAt": "2026-12-23T10:00:05.947Z",
+      "updatedAt": "2026-12-23T10:00:05.960Z"
+    }
+  },
+  {
+    "method": "DELETE",
+    "path": "/api/countries/5",
+    "status": 204,
+    "result": ""
+  },
+  {
+    "method": "GET",
+    "path": "/api-docs/",
+    "status": 200,
+    "result": "\n<!-- HTML for static distribution bundle build -->\n<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  \n"
+  },
+  {
+    "method": "GET",
+    "path": "/openapi.json",
+    "status": 200,
+    "result": {
+      "openapi": "3.0.3",
+      "info": {
+        "title": "Турагентство",
+        "version": "1.0.0"
+      },
+      "components": {
+        "schemas": {
+          "Country": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "integer",
+                "readOnly": true
+              },
+              "name": {
+                "type": "string"
+              },
+              "createdAt": {
+                "type": "string",
+                "format": "date-time",
+                "readOnly": true
+              },
+              "updatedAt": {
+                "type": "string",
+                "format": "date-time",
+                "readOnly": true
+              }
+            }
+          },
+          "CountryInput": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "name"
+            ]
+          },
+          "CountryUpdate": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              }
+            }
+          },
+          "Destination": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "integer",
+                "readOnly": true
+              },
+              "city": {
+                "type": "string"
+              },
+              "country_id": {
+                "type": "integer"
+              },
+              "createdAt": {
+                "type": "string",
+                "format": "date-time",
+                "readOnly": true
+              },
+              "updatedAt": {
+                "type": "string",
+                "format": "date-time",
+                "readOnly": true
+              }
+            }
+          },
+          "DestinationInput": {
+            "type": "object",
+            "properties": {
+              "city": {
+                "type": "string"
+              },
+              "country_id": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "city",
+              "country_id"
+            ]
+          },
+          "DestinationUpdate": {
+            "type": "object",
+            "properties": {
+              "city": {
+                "type": "string"
+              },
+              "country_id": {
+                "type": "integer"
+              }
+            }
+          },
+          "TourGroup": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "integer",
+                "readOnly": true
+              },
+              "name": {
+                "type": "string"
+              },
+              "parent_id": {
+                "type": "integer"
+              },
+              "createdAt": {
+                "type": "string",
+                "format": "date-time",
+                "readOnly": true
+              },
+              "updatedAt": {
+                "type": "string",
+                "format": "date-time",
+                "readOnly": true
+              }
+            }
+          },
+          "TourGroupInput": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "parent_id": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "name"
+            ]
+          },
+          "TourGroupUpdate": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "parent_id": {
+                "type": "integer"
+              }
+            }
+          },
+          "Tour": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "integer",
+                "readOnly": true
+              },
+              "title": {
+                "type": "string"
+              },
+              "days": {
+                "type": "integer"
+              },
+              "destination_id": {
+                "type": "integer"
+              },
+              "group_id": {
+                "type": "integer"
+              },
+              "createdAt": {
+                "type": "string",
+                "format": "date-time",
+                "readOnly": true
+              },
+              "updatedAt": {
+                "type": "string",
+                "format": "date-time",
+                "readOnly": true
+              }
+            }
+          },
+          "TourInput": {
+            "type": "object",
+            "properties": {
+              "title": {
+                "type": "string"
+              },
+              "days": {
+                "type": "integer"
+              },
+              "destination_id": {
+                "type": "integer"
+              },
+              "group_id": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "title",
+              "days",
+              "destination_id",
+              "group_id"
+            ]
+          },
+          "TourUpdate": {
+            "type": "object",
+            "properties": {
+              "title": {
+                "type": "string"
+              },
+              "days": {
+                "type": "integer"
+              },
+              "destination_id": {
+                "type": "integer"
+              },
+              "group_id": {
+                "type": "integer"
+              }
+            }
+          },
+          "PriceList": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "integer",
+                "readOnly": true
+              },
+              "valid_on": {
+                "type": "string",
+                "format": "date"
+              },
+              "createdAt": {
+                "type": "string",
+                "format": "date-time",
+                "readOnly": true
+              },
+              "updatedAt": {
+                "type": "string",
+                "format": "date-time",
+                "readOnly": true
+              }
+            }
+          },
+          "PriceListInput": {
+            "type": "object",
+            "properties": {
+              "valid_on": {
+                "type": "string",
+                "format": "date"
+              }
+            },
+            "required": [
+              "valid_on"
+            ]
+          },
+          "PriceListUpdate": {
+            "type": "object",
+            "properties": {
+              "valid_on": {
+                "type": "string",
+                "format": "date"
+              }
+            }
+          },
+          "PriceItem": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "integer",
+                "readOnly": true
+              },
+              "price_list_id": {
+                "type": "integer"
+              },
+              "tour_id": {
+                "type": "integer"
+              },
+              "price": {
+                "type": "number"
+              },
+              "createdAt": {
+                "type": "string",
+                "format": "date-time",
+                "readOnly": true
+              },
+              "updatedAt": {
+                "type": "string",
+                "format": "date-time",
+                "readOnly": true
+              }
+            }
+          },
+          "PriceItemInput": {
+            "type": "object",
+            "properties": {
+              "price_list_id": {
+                "type": "integer"
+              },
+              "tour_id": {
+                "type": "integer"
+              },
+              "price": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "price_list_id",
+              "tour_id",
+              "price"
+            ]
+          },
+          "PriceItemUpdate": {
+            "type": "object",
+            "properties": {
+              "price_list_id": {
+                "type": "integer"
+              },
+              "tour_id": {
+                "type": "integer"
+              },
+              "price": {
+                "type": "number"
+              }
+            }
+          },
+          "Client": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "integer",
+                "readOnly": true
+              },
+              "full_name": {
+                "type": "string"
+              },
+              "email": {
+                "type": "string"
+              },
+              "phone": {
+                "type": "string"
+              },
+              "createdAt": {
+                "type": "string",
+                "format": "date-time",
+                "readOnly": true
+              },
+              "updatedAt": {
+                "type": "string",
+                "format": "date-time",
+                "readOnly": true
+              }
+            }
+          },
+          "ClientInput": {
+            "type": "object",
+            "properties": {
+              "full_name": {
+                "type": "string"
+              },
+              "email": {
+                "type": "string"
+              },
+              "phone": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "full_name",
+              "phone"
+            ]
+          },
+          "ClientUpdate": {
+            "type": "object",
+            "properties": {
+              "full_name": {
+                "type": "string"
+              },
+              "email": {
+                "type": "string"
+              },
+              "phone": {
+                "type": "string"
+              }
+            }
+          },
+          "Employee": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "integer",
+                "readOnly": true
+              },
+              "full_name": {
+                "type": "string"
+              },
+              "manager_id": {
+                "type": "integer"
+              },
+              "createdAt": {
+                "type": "string",
+                "format": "date-time",
+                "readOnly": true
+              },
+              "updatedAt": {
+                "type": "string",
+                "format": "date-time",
+                "readOnly": true
+              }
+            }
+          },
+          "EmployeeInput": {
+            "type": "object",
+            "properties": {
+              "full_name": {
+                "type": "string"
+              },
+              "manager_id": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "full_name"
+            ]
+          },
+          "EmployeeUpdate": {
+            "type": "object",
+            "properties": {
+              "full_name": {
+                "type": "string"
+              },
+              "manager_id": {
+                "type": "integer"
+              }
+            }
+          },
+          "Booking": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "integer",
+                "readOnly": true
+              },
+              "client_id": {
+                "type": "integer"
+              },
+              "employee_id": {
+                "type": "integer"
+              },
+              "booked_at": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "status": {
+                "type": "string",
+                "enum": [
+                  "new",
+                  "paid",
+                  "cancelled"
+                ]
+              },
+              "createdAt": {
+                "type": "string",
+                "format": "date-time",
+                "readOnly": true
+              },
+              "updatedAt": {
+                "type": "string",
+                "format": "date-time",
+                "readOnly": true
+              }
+            }
+          },
+          "BookingInput": {
+            "type": "object",
+            "properties": {
+              "client_id": {
+                "type": "integer"
+              },
+              "employee_id": {
+                "type": "integer"
+              },
+              "booked_at": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "status": {
+                "type": "string",
+                "enum": [
+                  "new",
+                  "paid",
+                  "cancelled"
+                ]
+              }
+            },
+            "required": [
+              "client_id",
+              "employee_id"
+            ]
+          },
+          "BookingUpdate": {
+            "type": "object",
+            "properties": {
+              "client_id": {
+                "type": "integer"
+              },
+              "employee_id": {
+                "type": "integer"
+              },
+              "booked_at": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "status": {
+                "type": "string",
+                "enum": [
+                  "new",
+                  "paid",
+                  "cancelled"
+                ]
+              }
+            }
+          },
+          "BookingItem": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "integer",
+                "readOnly": true
+              },
+              "booking_id": {
+                "type": "integer"
+              },
+              "tour_id": {
+                "type": "integer"
+              },
+              "quantity": {
+                "type": "integer"
+              },
+              "unit_price": {
+                "type": "number"
+              },
+              "createdAt": {
+                "type": "string",
+                "format": "date-time",
+                "readOnly": true
+              },
+              "updatedAt": {
+                "type": "string",
+                "format": "date-time",
+                "readOnly": true
+              }
+            }
+          },
+          "BookingItemInput": {
+            "type": "object",
+            "properties": {
+              "booking_id": {
+                "type": "integer"
+              },
+              "tour_id": {
+                "type": "integer"
+              },
+              "quantity": {
+                "type": "integer"
+              },
+              "unit_price": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "booking_id",
+              "tour_id",
+              "quantity",
+              "unit_price"
+            ]
+          },
+          "BookingItemUpdate": {
+            "type": "object",
+            "properties": {
+              "booking_id": {
+                "type": "integer"
+              },
+              "tour_id": {
+                "type": "integer"
+              },
+              "quantity": {
+                "type": "integer"
+              },
+              "unit_price": {
+                "type": "number"
+              }
+            }
+          },
+          "Payment": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "integer",
+                "readOnly": true
+              },
+              "booking_id": {
+                "type": "integer"
+              },
+              "amount": {
+                "type": "number"
+              },
+              "paid_at": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "createdAt": {
+                "type": "string",
+                "format": "date-time",
+                "readOnly": true
+              },
+              "updatedAt": {
+                "type": "string",
+                "format": "date-time",
+                "readOnly": true
+              }
+            }
+          },
+          "PaymentInput": {
+            "type": "object",
+            "properties": {
+              "booking_id": {
+                "type": "integer"
+              },
+              "amount": {
+                "type": "number"
+              },
+              "paid_at": {
+                "type": "string",
+                "format": "date-time"
+              }
+            },
+            "required": [
+              "booking_id",
+              "amount"
+            ]
+          },
+          "PaymentUpdate": {
+            "type": "object",
+            "properties": {
+              "booking_id": {
+                "type": "integer"
+              },
+              "amount": {
+                "type": "number"
+              },
+              "paid_at": {
+                "type": "string",
+                "format": "date-time"
+              }
+            }
+          }
+        }
+      },
+      "paths": {
+        "/api/countries": {
+          "get": {
+            "summary": "Список countries",
+            "parameters": [
+              {
+                "name": "page",
+                "in": "query",
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              },
+              {
+                "name": "size",
+                "in": "query",
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 100
+                }
+              }
+            ],
+            "responses": {
+              "200": {
+                "description": "Список записей",
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "type": "object",
+                      "properties": {
+                        "count": {
+                          "type": "integer"
+                        },
+                        "rows": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/Country"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "post": {
+            "summary": "Создать countries",
+            "requestBody": {
+              "required": true,
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/CountryInput"
+                  }
+                }
+              }
+            },
+            "responses": {
+              "201": {
+                "description": "Успешный ответ",
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "$ref": "#/components/schemas/Country"
+                    }
+                  }
+                }
+              },
+              "400": {
+                "description": "Ошибка данных"
+              }
+            }
+          },
+          "delete": {
+            "summary": "Удалить все countries",
+            "parameters": [
+              {
+                "name": "confirm",
+                "in": "query",
+                "required": true,
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "delete-all"
+                  ]
+                }
+              }
+            ],
+            "responses": {
+              "200": {
+                "description": "Количество удалённых записей"
+              },
+              "400": {
+                "description": "Ошибка данных"
+              }
+            }
+          }
+        },
+        "/api/countries/{id}": {
+          "get": {
+            "summary": "Получить countries",
+            "parameters": [
+              {
+                "name": "id",
+                "in": "path",
+                "required": true,
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            ],
+            "responses": {
+              "200": {
+                "description": "Успешный ответ",
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "$ref": "#/components/schemas/Country"
+                    }
+                  }
+                }
+              },
+              "404": {
+                "description": "Запись не найдена"
+              }
+            }
+          },
+          "put": {
+            "summary": "Изменить countries",
+            "parameters": [
+              {
+                "name": "id",
+                "in": "path",
+                "required": true,
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            ],
+            "requestBody": {
+              "required": true,
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/CountryUpdate"
+                  }
+                }
+              }
+            },
+            "responses": {
+              "200": {
+                "description": "Успешный ответ",
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "$ref": "#/components/schemas/Country"
+                    }
+                  }
+                }
+              },
+              "400": {
+                "description": "Ошибка данных"
+              },
+              "404": {
+                "description": "Запись не найдена"
+              }
+            }
+          },
+          "delete": {
+            "summary": "Удалить countries",
+            "parameters": [
+              {
+                "name": "id",
+                "in": "path",
+                "required": true,
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            ],
+            "responses": {
+              "204": {
+                "description": "Удалено"
+              },
+              "404": {
+                "description": "Запись не найдена"
+              }
+            }
+          }
+        },
+        "/api/destinations": {
+          "get": {
+            "summary": "Список destinations",
+            "parameters": [
+              {
+                "name": "page",
+                "in": "query",
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              },
+              {
+                "name": "size",
+                "in": "query",
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 100
+                }
+              }
+            ],
+            "responses": {
+              "200": {
+                "description": "Список записей",
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "type": "object",
+                      "properties": {
+                        "count": {
+                          "type": "integer"
+                        },
+                        "rows": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/Destination"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "post": {
+            "summary": "Создать destinations",
+            "requestBody": {
+              "required": true,
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/DestinationInput"
+                  }
+                }
+              }
+            },
+            "responses": {
+              "201": {
+                "description": "Успешный ответ",
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "$ref": "#/components/schemas/Destination"
+                    }
+                  }
+                }
+              },
+              "400": {
+                "description": "Ошибка данных"
+              }
+            }
+          },
+          "delete": {
+            "summary": "Удалить все destinations",
+            "parameters": [
+              {
+                "name": "confirm",
+                "in": "query",
+                "required": true,
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "delete-all"
+                  ]
+                }
+              }
+            ],
+            "responses": {
+              "200": {
+                "description": "Количество удалённых записей"
+              },
+              "400": {
+                "description": "Ошибка данных"
+              }
+            }
+          }
+        },
+        "/api/destinations/{id}": {
+          "get": {
+            "summary": "Получить destinations",
+            "parameters": [
+              {
+                "name": "id",
+                "in": "path",
+                "required": true,
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            ],
+            "responses": {
+              "200": {
+                "description": "Успешный ответ",
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "$ref": "#/components/schemas/Destination"
+                    }
+                  }
+                }
+              },
+              "404": {
+                "description": "Запись не найдена"
+              }
+            }
+          },
+          "put": {
+            "summary": "Изменить destinations",
+            "parameters": [
+              {
+                "name": "id",
+                "in": "path",
+                "required": true,
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            ],
+            "requestBody": {
+              "required": true,
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/DestinationUpdate"
+                  }
+                }
+              }
+            },
+            "responses": {
+              "200": {
+                "description": "Успешный ответ",
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "$ref": "#/components/schemas/Destination"
+                    }
+                  }
+                }
+              },
+              "400": {
+                "description": "Ошибка данных"
+              },
+              "404": {
+                "description": "Запись не найдена"
+              }
+            }
+          },
+          "delete": {
+            "summary": "Удалить destinations",
+            "parameters": [
+              {
+                "name": "id",
+                "in": "path",
+                "required": true,
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            ],
+            "responses": {
+              "204": {
+                "description": "Удалено"
+              },
+              "404": {
+                "description": "Запись не найдена"
+              }
+            }
+          }
+        },
+        "/api/tour-groups": {
+          "get": {
+            "summary": "Список tour-groups",
+            "parameters": [
+              {
+                "name": "page",
+                "in": "query",
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              },
+              {
+                "name": "size",
+                "in": "query",
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 100
+                }
+              }
+            ],
+            "responses": {
+              "200": {
+                "description": "Список записей",
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "type": "object",
+                      "properties": {
+                        "count": {
+                          "type": "integer"
+                        },
+                        "rows": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/TourGroup"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "post": {
+            "summary": "Создать tour-groups",
+            "requestBody": {
+              "required": true,
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/TourGroupInput"
+                  }
+                }
+              }
+            },
+            "responses": {
+              "201": {
+                "description": "Успешный ответ",
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "$ref": "#/components/schemas/TourGroup"
+                    }
+                  }
+                }
+              },
+              "400": {
+                "description": "Ошибка данных"
+              }
+            }
+          },
+          "delete": {
+            "summary": "Удалить все tour-groups",
+            "parameters": [
+              {
+                "name": "confirm",
+                "in": "query",
+                "required": true,
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "delete-all"
+                  ]
+                }
+              }
+            ],
+            "responses": {
+              "200": {
+                "description": "Количество удалённых записей"
+              },
+              "400": {
+                "description": "Ошибка данных"
+              }
+            }
+          }
+        },
+        "/api/tour-groups/{id}": {
+          "get": {
+            "summary": "Получить tour-groups",
+            "parameters": [
+              {
+                "name": "id",
+                "in": "path",
+                "required": true,
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            ],
+            "responses": {
+              "200": {
+                "description": "Успешный ответ",
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "$ref": "#/components/schemas/TourGroup"
+                    }
+                  }
+                }
+              },
+              "404": {
+                "description": "Запись не найдена"
+              }
+            }
+          },
+          "put": {
+            "summary": "Изменить tour-groups",
+            "parameters": [
+              {
+                "name": "id",
+                "in": "path",
+                "required": true,
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            ],
+            "requestBody": {
+              "required": true,
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/TourGroupUpdate"
+                  }
+                }
+              }
+            },
+            "responses": {
+              "200": {
+                "description": "Успешный ответ",
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "$ref": "#/components/schemas/TourGroup"
+                    }
+                  }
+                }
+              },
+              "400": {
+                "description": "Ошибка данных"
+              },
+              "404": {
+                "description": "Запись не найдена"
+              }
+            }
+          },
+          "delete": {
+            "summary": "Удалить tour-groups",
+            "parameters": [
+              {
+                "name": "id",
+                "in": "path",
+                "required": true,
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            ],
+            "responses": {
+              "204": {
+                "description": "Удалено"
+              },
+              "404": {
+                "description": "Запись не найдена"
+              }
+            }
+          }
+        },
+        "/api/tours": {
+          "get": {
+            "summary": "Список tours",
+            "parameters": [
+              {
+                "name": "page",
+                "in": "query",
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              },
+              {
+                "name": "size",
+                "in": "query",
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 100
+                }
+              }
+            ],
+            "responses": {
+              "200": {
+                "description": "Список записей",
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "type": "object",
+                      "properties": {
+                        "count": {
+                          "type": "integer"
+                        },
+                        "rows": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/Tour"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "post": {
+            "summary": "Создать tours",
+            "requestBody": {
+              "required": true,
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/TourInput"
+                  }
+                }
+              }
+            },
+            "responses": {
+              "201": {
+                "description": "Успешный ответ",
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "$ref": "#/components/schemas/Tour"
+                    }
+                  }
+                }
+              },
+              "400": {
+                "description": "Ошибка данных"
+              }
+            }
+          },
+          "delete": {
+            "summary": "Удалить все tours",
+            "parameters": [
+              {
+                "name": "confirm",
+                "in": "query",
+                "required": true,
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "delete-all"
+                  ]
+                }
+              }
+            ],
+            "responses": {
+              "200": {
+                "description": "Количество удалённых записей"
+              },
+              "400": {
+                "description": "Ошибка данных"
+              }
+            }
+          }
+        },
+        "/api/tours/{id}": {
+          "get": {
+            "summary": "Получить tours",
+            "parameters": [
+              {
+                "name": "id",
+                "in": "path",
+                "required": true,
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            ],
+            "responses": {
+              "200": {
+                "description": "Успешный ответ",
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "$ref": "#/components/schemas/Tour"
+                    }
+                  }
+                }
+              },
+              "404": {
+                "description": "Запись не найдена"
+              }
+            }
+          },
+          "put": {
+            "summary": "Изменить tours",
+            "parameters": [
+              {
+                "name": "id",
+                "in": "path",
+                "required": true,
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            ],
+            "requestBody": {
+              "required": true,
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/TourUpdate"
+                  }
+                }
+              }
+            },
+            "responses": {
+              "200": {
+                "description": "Успешный ответ",
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "$ref": "#/components/schemas/Tour"
+                    }
+                  }
+                }
+              },
+              "400": {
+                "description": "Ошибка данных"
+              },
+              "404": {
+                "description": "Запись не найдена"
+              }
+            }
+          },
+          "delete": {
+            "summary": "Удалить tours",
+            "parameters": [
+              {
+                "name": "id",
+                "in": "path",
+                "required": true,
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            ],
+            "responses": {
+              "204": {
+                "description": "Удалено"
+              },
+              "404": {
+                "description": "Запись не найдена"
+              }
+            }
+          }
+        },
+        "/api/price-lists": {
+          "get": {
+            "summary": "Список price-lists",
+            "parameters": [
+              {
+                "name": "page",
+                "in": "query",
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              },
+              {
+                "name": "size",
+                "in": "query",
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 100
+                }
+              }
+            ],
+            "responses": {
+              "200": {
+                "description": "Список записей",
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "type": "object",
+                      "properties": {
+                        "count": {
+                          "type": "integer"
+                        },
+                        "rows": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/PriceList"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "post": {
+            "summary": "Создать price-lists",
+            "requestBody": {
+              "required": true,
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/PriceListInput"
+                  }
+                }
+              }
+            },
+            "responses": {
+              "201": {
+                "description": "Успешный ответ",
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "$ref": "#/components/schemas/PriceList"
+                    }
+                  }
+                }
+              },
+              "400": {
+                "description": "Ошибка данных"
+              }
+            }
+          },
+          "delete": {
+            "summary": "Удалить все price-lists",
+            "parameters": [
+              {
+                "name": "confirm",
+                "in": "query",
+                "required": true,
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "delete-all"
+                  ]
+                }
+              }
+            ],
+            "responses": {
+              "200": {
+                "description": "Количество удалённых записей"
+              },
+              "400": {
+                "description": "Ошибка данных"
+              }
+            }
+          }
+        },
+        "/api/price-lists/{id}": {
+          "get": {
+            "summary": "Получить price-lists",
+            "parameters": [
+              {
+                "name": "id",
+                "in": "path",
+                "required": true,
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            ],
+            "responses": {
+              "200": {
+                "description": "Успешный ответ",
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "$ref": "#/components/schemas/PriceList"
+                    }
+                  }
+                }
+              },
+              "404": {
+                "description": "Запись не найдена"
+              }
+            }
+          },
+          "put": {
+            "summary": "Изменить price-lists",
+            "parameters": [
+              {
+                "name": "id",
+                "in": "path",
+                "required": true,
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            ],
+            "requestBody": {
+              "required": true,
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/PriceListUpdate"
+                  }
+                }
+              }
+            },
+            "responses": {
+              "200": {
+                "description": "Успешный ответ",
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "$ref": "#/components/schemas/PriceList"
+                    }
+                  }
+                }
+              },
+              "400": {
+                "description": "Ошибка данных"
+              },
+              "404": {
+                "description": "Запись не найдена"
+              }
+            }
+          },
+          "delete": {
+            "summary": "Удалить price-lists",
+            "parameters": [
+              {
+                "name": "id",
+                "in": "path",
+                "required": true,
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            ],
+            "responses": {
+              "204": {
+                "description": "Удалено"
+              },
+              "404": {
+                "description": "Запись не найдена"
+              }
+            }
+          }
+        },
+        "/api/price-items": {
+          "get": {
+            "summary": "Список price-items",
+            "parameters": [
+              {
+                "name": "page",
+                "in": "query",
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              },
+              {
+                "name": "size",
+                "in": "query",
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 100
+                }
+              }
+            ],
+            "responses": {
+              "200": {
+                "description": "Список записей",
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "type": "object",
+                      "properties": {
+                        "count": {
+                          "type": "integer"
+                        },
+                        "rows": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/PriceItem"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "post": {
+            "summary": "Создать price-items",
+            "requestBody": {
+              "required": true,
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/PriceItemInput"
+                  }
+                }
+              }
+            },
+            "responses": {
+              "201": {
+                "description": "Успешный ответ",
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "$ref": "#/components/schemas/PriceItem"
+                    }
+                  }
+                }
+              },
+              "400": {
+                "description": "Ошибка данных"
+              }
+            }
+          },
+          "delete": {
+            "summary": "Удалить все price-items",
+            "parameters": [
+              {
+                "name": "confirm",
+                "in": "query",
+                "required": true,
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "delete-all"
+                  ]
+                }
+              }
+            ],
+            "responses": {
+              "200": {
+                "description": "Количество удалённых записей"
+              },
+              "400": {
+                "description": "Ошибка данных"
+              }
+            }
+          }
+        },
+        "/api/price-items/{id}": {
+          "get": {
+            "summary": "Получить price-items",
+            "parameters": [
+              {
+                "name": "id",
+                "in": "path",
+                "required": true,
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            ],
+            "responses": {
+              "200": {
+                "description": "Успешный ответ",
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "$ref": "#/components/schemas/PriceItem"
+                    }
+                  }
+                }
+              },
+              "404": {
+                "description": "Запись не найдена"
+              }
+            }
+          },
+          "put": {
+            "summary": "Изменить price-items",
+            "parameters": [
+              {
+                "name": "id",
+                "in": "path",
+                "required": true,
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            ],
+            "requestBody": {
+              "required": true,
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/PriceItemUpdate"
+                  }
+                }
+              }
+            },
+            "responses": {
+              "200": {
+                "description": "Успешный ответ",
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "$ref": "#/components/schemas/PriceItem"
+                    }
+                  }
+                }
+              },
+              "400": {
+                "description": "Ошибка данных"
+              },
+              "404": {
+                "description": "Запись не найдена"
+              }
+            }
+          },
+          "delete": {
+            "summary": "Удалить price-items",
+            "parameters": [
+              {
+                "name": "id",
+                "in": "path",
+                "required": true,
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            ],
+            "responses": {
+              "204": {
+                "description": "Удалено"
+              },
+              "404": {
+                "description": "Запись не найдена"
+              }
+            }
+          }
+        },
+        "/api/clients": {
+          "get": {
+            "summary": "Список clients",
+            "parameters": [
+              {
+                "name": "page",
+                "in": "query",
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              },
+              {
+                "name": "size",
+                "in": "query",
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 100
+                }
+              }
+            ],
+            "responses": {
+              "200": {
+                "description": "Список записей",
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "type": "object",
+                      "properties": {
+                        "count": {
+                          "type": "integer"
+                        },
+                        "rows": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/Client"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "post": {
+            "summary": "Создать clients",
+            "requestBody": {
+              "required": true,
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ClientInput"
+                  }
+                }
+              }
+            },
+            "responses": {
+              "201": {
+                "description": "Успешный ответ",
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "$ref": "#/components/schemas/Client"
+                    }
+                  }
+                }
+              },
+              "400": {
+                "description": "Ошибка данных"
+              }
+            }
+          },
+          "delete": {
+            "summary": "Удалить все clients",
+            "parameters": [
+              {
+                "name": "confirm",
+                "in": "query",
+                "required": true,
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "delete-all"
+                  ]
+                }
+              }
+            ],
+            "responses": {
+              "200": {
+                "description": "Количество удалённых записей"
+              },
+              "400": {
+                "description": "Ошибка данных"
+              }
+            }
+          }
+        },
+        "/api/clients/{id}": {
+          "get": {
+            "summary": "Получить clients",
+            "parameters": [
+              {
+                "name": "id",
+                "in": "path",
+                "required": true,
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            ],
+            "responses": {
+              "200": {
+                "description": "Успешный ответ",
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "$ref": "#/components/schemas/Client"
+                    }
+                  }
+                }
+              },
+              "404": {
+                "description": "Запись не найдена"
+              }
+            }
+          },
+          "put": {
+            "summary": "Изменить clients",
+            "parameters": [
+              {
+                "name": "id",
+                "in": "path",
+                "required": true,
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            ],
+            "requestBody": {
+              "required": true,
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ClientUpdate"
+                  }
+                }
+              }
+            },
+            "responses": {
+              "200": {
+                "description": "Успешный ответ",
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "$ref": "#/components/schemas/Client"
+                    }
+                  }
+                }
+              },
+              "400": {
+                "description": "Ошибка данных"
+              },
+              "404": {
+                "description": "Запись не найдена"
+              }
+            }
+          },
+          "delete": {
+            "summary": "Удалить clients",
+            "parameters": [
+              {
+                "name": "id",
+                "in": "path",
+                "required": true,
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            ],
+            "responses": {
+              "204": {
+                "description": "Удалено"
+              },
+              "404": {
+                "description": "Запись не найдена"
+              }
+            }
+          }
+        },
+        "/api/employees": {
+          "get": {
+            "summary": "Список employees",
+            "parameters": [
+              {
+                "name": "page",
+                "in": "query",
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              },
+              {
+                "name": "size",
+                "in": "query",
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 100
+                }
+              }
+            ],
+            "responses": {
+              "200": {
+                "description": "Список записей",
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "type": "object",
+                      "properties": {
+                        "count": {
+                          "type": "integer"
+                        },
+                        "rows": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/Employee"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "post": {
+            "summary": "Создать employees",
+            "requestBody": {
+              "required": true,
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/EmployeeInput"
+                  }
+                }
+              }
+            },
+            "responses": {
+              "201": {
+                "description": "Успешный ответ",
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "$ref": "#/components/schemas/Employee"
+                    }
+                  }
+                }
+              },
+              "400": {
+                "description": "Ошибка данных"
+              }
+            }
+          },
+          "delete": {
+            "summary": "Удалить все employees",
+            "parameters": [
+              {
+                "name": "confirm",
+                "in": "query",
+                "required": true,
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "delete-all"
+                  ]
+                }
+              }
+            ],
+            "responses": {
+              "200": {
+                "description": "Количество удалённых записей"
+              },
+              "400": {
+                "description": "Ошибка данных"
+              }
+            }
+          }
+        },
+        "/api/employees/{id}": {
+          "get": {
+            "summary": "Получить employees",
+            "parameters": [
+              {
+                "name": "id",
+                "in": "path",
+                "required": true,
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            ],
+            "responses": {
+              "200": {
+                "description": "Успешный ответ",
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "$ref": "#/components/schemas/Employee"
+                    }
+                  }
+                }
+              },
+              "404": {
+                "description": "Запись не найдена"
+              }
+            }
+          },
+          "put": {
+            "summary": "Изменить employees",
+            "parameters": [
+              {
+                "name": "id",
+                "in": "path",
+                "required": true,
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            ],
+            "requestBody": {
+              "required": true,
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/EmployeeUpdate"
+                  }
+                }
+              }
+            },
+            "responses": {
+              "200": {
+                "description": "Успешный ответ",
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "$ref": "#/components/schemas/Employee"
+                    }
+                  }
+                }
+              },
+              "400": {
+                "description": "Ошибка данных"
+              },
+              "404": {
+                "description": "Запись не найдена"
+              }
+            }
+          },
+          "delete": {
+            "summary": "Удалить employees",
+            "parameters": [
+              {
+                "name": "id",
+                "in": "path",
+                "required": true,
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            ],
+            "responses": {
+              "204": {
+                "description": "Удалено"
+              },
+              "404": {
+                "description": "Запись не найдена"
+              }
+            }
+          }
+        },
+        "/api/bookings": {
+          "get": {
+            "summary": "Список bookings",
+            "parameters": [
+              {
+                "name": "page",
+                "in": "query",
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              },
+              {
+                "name": "size",
+                "in": "query",
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 100
+                }
+              }
+            ],
+            "responses": {
+              "200": {
+                "description": "Список записей",
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "type": "object",
+                      "properties": {
+                        "count": {
+                          "type": "integer"
+                        },
+                        "rows": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/Booking"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "post": {
+            "summary": "Создать bookings",
+            "requestBody": {
+              "required": true,
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/BookingInput"
+                  }
+                }
+              }
+            },
+            "responses": {
+              "201": {
+                "description": "Успешный ответ",
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "$ref": "#/components/schemas/Booking"
+                    }
+                  }
+                }
+              },
+              "400": {
+                "description": "Ошибка данных"
+              }
+            }
+          },
+          "delete": {
+            "summary": "Удалить все bookings",
+            "parameters": [
+              {
+                "name": "confirm",
+                "in": "query",
+                "required": true,
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "delete-all"
+                  ]
+                }
+              }
+            ],
+            "responses": {
+              "200": {
+                "description": "Количество удалённых записей"
+              },
+              "400": {
+                "description": "Ошибка данных"
+              }
+            }
+          }
+        },
+        "/api/bookings/{id}": {
+          "get": {
+            "summary": "Получить bookings",
+            "parameters": [
+              {
+                "name": "id",
+                "in": "path",
+                "required": true,
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            ],
+            "responses": {
+              "200": {
+                "description": "Успешный ответ",
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "$ref": "#/components/schemas/Booking"
+                    }
+                  }
+                }
+              },
+              "404": {
+                "description": "Запись не найдена"
+              }
+            }
+          },
+          "put": {
+            "summary": "Изменить bookings",
+            "parameters": [
+              {
+                "name": "id",
+                "in": "path",
+                "required": true,
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            ],
+            "requestBody": {
+              "required": true,
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/BookingUpdate"
+                  }
+                }
+              }
+            },
+            "responses": {
+              "200": {
+                "description": "Успешный ответ",
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "$ref": "#/components/schemas/Booking"
+                    }
+                  }
+                }
+              },
+              "400": {
+                "description": "Ошибка данных"
+              },
+              "404": {
+                "description": "Запись не найдена"
+              }
+            }
+          },
+          "delete": {
+            "summary": "Удалить bookings",
+            "parameters": [
+              {
+                "name": "id",
+                "in": "path",
+                "required": true,
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            ],
+            "responses": {
+              "204": {
+                "description": "Удалено"
+              },
+              "404": {
+                "description": "Запись не найдена"
+              }
+            }
+          }
+        },
+        "/api/booking-items": {
+          "get": {
+            "summary": "Список booking-items",
+            "parameters": [
+              {
+                "name": "page",
+                "in": "query",
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              },
+              {
+                "name": "size",
+                "in": "query",
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 100
+                }
+              }
+            ],
+            "responses": {
+              "200": {
+                "description": "Список записей",
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "type": "object",
+                      "properties": {
+                        "count": {
+                          "type": "integer"
+                        },
+                        "rows": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/BookingItem"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "post": {
+            "summary": "Создать booking-items",
+            "requestBody": {
+              "required": true,
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/BookingItemInput"
+                  }
+                }
+              }
+            },
+            "responses": {
+              "201": {
+                "description": "Успешный ответ",
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "$ref": "#/components/schemas/BookingItem"
+                    }
+                  }
+                }
+              },
+              "400": {
+                "description": "Ошибка данных"
+              }
+            }
+          },
+          "delete": {
+            "summary": "Удалить все booking-items",
+            "parameters": [
+              {
+                "name": "confirm",
+                "in": "query",
+                "required": true,
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "delete-all"
+                  ]
+                }
+              }
+            ],
+            "responses": {
+              "200": {
+                "description": "Количество удалённых записей"
+              },
+              "400": {
+                "description": "Ошибка данных"
+              }
+            }
+          }
+        },
+        "/api/booking-items/{id}": {
+          "get": {
+            "summary": "Получить booking-items",
+            "parameters": [
+              {
+                "name": "id",
+                "in": "path",
+                "required": true,
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            ],
+            "responses": {
+              "200": {
+                "description": "Успешный ответ",
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "$ref": "#/components/schemas/BookingItem"
+                    }
+                  }
+                }
+              },
+              "404": {
+                "description": "Запись не найдена"
+              }
+            }
+          },
+          "put": {
+            "summary": "Изменить booking-items",
+            "parameters": [
+              {
+                "name": "id",
+                "in": "path",
+                "required": true,
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            ],
+            "requestBody": {
+              "required": true,
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/BookingItemUpdate"
+                  }
+                }
+              }
+            },
+            "responses": {
+              "200": {
+                "description": "Успешный ответ",
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "$ref": "#/components/schemas/BookingItem"
+                    }
+                  }
+                }
+              },
+              "400": {
+                "description": "Ошибка данных"
+              },
+              "404": {
+                "description": "Запись не найдена"
+              }
+            }
+          },
+          "delete": {
+            "summary": "Удалить booking-items",
+            "parameters": [
+              {
+                "name": "id",
+                "in": "path",
+                "required": true,
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            ],
+            "responses": {
+              "204": {
+                "description": "Удалено"
+              },
+              "404": {
+                "description": "Запись не найдена"
+              }
+            }
+          }
+        },
+        "/api/payments": {
+          "get": {
+            "summary": "Список payments",
+            "parameters": [
+              {
+                "name": "page",
+                "in": "query",
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              },
+              {
+                "name": "size",
+                "in": "query",
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 100
+                }
+              }
+            ],
+            "responses": {
+              "200": {
+                "description": "Список записей",
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "type": "object",
+                      "properties": {
+                        "count": {
+                          "type": "integer"
+                        },
+                        "rows": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/Payment"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "post": {
+            "summary": "Создать payments",
+            "requestBody": {
+              "required": true,
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/PaymentInput"
+                  }
+                }
+              }
+            },
+            "responses": {
+              "201": {
+                "description": "Успешный ответ",
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "$ref": "#/components/schemas/Payment"
+                    }
+                  }
+                }
+              },
+              "400": {
+                "description": "Ошибка данных"
+              }
+            }
+          },
+          "delete": {
+            "summary": "Удалить все payments",
+            "parameters": [
+              {
+                "name": "confirm",
+                "in": "query",
+                "required": true,
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "delete-all"
+                  ]
+                }
+              }
+            ],
+            "responses": {
+              "200": {
+                "description": "Количество удалённых записей"
+              },
+              "400": {
+                "description": "Ошибка данных"
+              }
+            }
+          }
+        },
+        "/api/payments/{id}": {
+          "get": {
+            "summary": "Получить payments",
+            "parameters": [
+              {
+                "name": "id",
+                "in": "path",
+                "required": true,
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            ],
+            "responses": {
+              "200": {
+                "description": "Успешный ответ",
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "$ref": "#/components/schemas/Payment"
+                    }
+                  }
+                }
+              },
+              "404": {
+                "description": "Запись не найдена"
+              }
+            }
+          },
+          "put": {
+            "summary": "Изменить payments",
+            "parameters": [
+              {
+                "name": "id",
+                "in": "path",
+                "required": true,
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            ],
+            "requestBody": {
+              "required": true,
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/PaymentUpdate"
+                  }
+                }
+              }
+            },
+            "responses": {
+              "200": {
+                "description": "Успешный ответ",
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "$ref": "#/components/schemas/Payment"
+                    }
+                  }
+                }
+              },
+              "400": {
+                "description": "Ошибка данных"
+              },
+              "404": {
+                "description": "Запись не найдена"
+              }
+            }
+          },
+          "delete": {
+            "summary": "Удалить payments",
+            "parameters": [
+              {
+                "name": "id",
+                "in": "path",
+                "required": true,
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            ],
+            "responses": {
+              "204": {
+                "description": "Удалено"
+              },
+              "404": {
+                "description": "Запись не найдена"
+              }
+            }
+          }
+        },
+        "/api/tours/{id}/groupname": {
+          "get": {
+            "summary": "Запрос тура: groupname",
+            "parameters": [
+              {
+                "name": "id",
+                "in": "path",
+                "required": true,
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            ],
+            "responses": {
+              "200": {
+                "description": "Результат SQL-запроса",
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "type": "array",
+                      "items": {
+                        "type": "object"
+                      }
+                    }
+                  }
+                }
+              },
+              "400": {
+                "description": "Ошибка данных"
+              }
+            }
+          }
+        },
+        "/api/tours/{id}/group": {
+          "get": {
+            "summary": "Запрос тура: group",
+            "parameters": [
+              {
+                "name": "id",
+                "in": "path",
+                "required": true,
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            ],
+            "responses": {
+              "200": {
+                "description": "Результат SQL-запроса",
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "type": "array",
+                      "items": {
+                        "type": "object"
+                      }
+                    }
+                  }
+                }
+              },
+              "400": {
+                "description": "Ошибка данных"
+              }
+            }
+          }
+        },
+        "/api/tours/{id}/destination": {
+          "get": {
+            "summary": "Запрос тура: destination",
+            "parameters": [
+              {
+                "name": "id",
+                "in": "path",
+                "required": true,
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            ],
+            "responses": {
+              "200": {
+                "description": "Результат SQL-запроса",
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "type": "array",
+                      "items": {
+                        "type": "object"
+                      }
+                    }
+                  }
+                }
+              },
+              "400": {
+                "description": "Ошибка данных"
+              }
+            }
+          }
+        },
+        "/api/tours/{id}/country": {
+          "get": {
+            "summary": "Запрос тура: country",
+            "parameters": [
+              {
+                "name": "id",
+                "in": "path",
+                "required": true,
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            ],
+            "responses": {
+              "200": {
+                "description": "Результат SQL-запроса",
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "type": "array",
+                      "items": {
+                        "type": "object"
+                      }
+                    }
+                  }
+                }
+              },
+              "400": {
+                "description": "Ошибка данных"
+              }
+            }
+          }
+        },
+        "/api/tours/{id}/prices": {
+          "get": {
+            "summary": "Запрос тура: prices",
+            "parameters": [
+              {
+                "name": "id",
+                "in": "path",
+                "required": true,
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            ],
+            "responses": {
+              "200": {
+                "description": "Результат SQL-запроса",
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "type": "array",
+                      "items": {
+                        "type": "object"
+                      }
+                    }
+                  }
+                }
+              },
+              "400": {
+                "description": "Ошибка данных"
+              }
+            }
+          }
+        },
+        "/api/tours/{id}/bookings": {
+          "get": {
+            "summary": "Запрос тура: bookings",
+            "parameters": [
+              {
+                "name": "id",
+                "in": "path",
+                "required": true,
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            ],
+            "responses": {
+              "200": {
+                "description": "Результат SQL-запроса",
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "type": "array",
+                      "items": {
+                        "type": "object"
+                      }
+                    }
+                  }
+                }
+              },
+              "400": {
+                "description": "Ошибка данных"
+              }
+            }
+          }
+        }
+      },
+      "tags": []
+    }
+  }
+]
