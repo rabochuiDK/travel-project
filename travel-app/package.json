@@ -1,0 +1,18 @@
+{
+  "name": "travel-agency-app",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Учебное API туристического агентства",
+  "main": "server.js",
+  "scripts": {"start": "node server.js", "test": "node --test"},
+  "dependencies": {
+    "express": "^4.21.2",
+    "sequelize": "^6.37.7",
+    "pg": "^8.16.0",
+    "pg-hstore": "^2.3.4",
+    "cors": "^2.8.5",
+    "dotenv": "^16.5.0",
+    "swagger-ui-express": "^5.0.1",
+    "swagger-jsdoc": "6.2.8"
+  }
+}
