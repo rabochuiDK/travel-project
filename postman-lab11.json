@@ -1,0 +1,341 @@
+{
+  "info": {
+    "name": "ЛР11 — Иерархия групп туруслуг",
+    "description": "Запускается один раз на учебной базе до создания этой иерархии. Сохраняет ID родительских записей и проверяет дочерние связи.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:6868"
+    }
+  ],
+  "item": [
+    {
+      "name": "Туры по России",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/tour-groups",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"name\": \"Туры по России\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 201', () => pm.response.to.have.status(201));",
+              "const row = pm.response.json();",
+              "pm.test('Имя сохранено', () => pm.expect(row.name).to.eql(\"Туры по России\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Зарубежные туры",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/tour-groups",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"name\": \"Зарубежные туры\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 201', () => pm.response.to.have.status(201));",
+              "const row = pm.response.json();",
+              "pm.test('Имя сохранено', () => pm.expect(row.name).to.eql(\"Зарубежные туры\"));",
+              "if (pm.response.code === 201) pm.collectionVariables.set('internationalId', String(row.id));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Пляжный отдых",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/tour-groups",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"name\": \"Пляжный отдых\", \"parent_id\": {{internationalId}}}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 201', () => pm.response.to.have.status(201));",
+              "const row = pm.response.json();",
+              "pm.test('Имя сохранено', () => pm.expect(row.name).to.eql(\"Пляжный отдых\"));",
+              "pm.test('Родитель сохранён', () => pm.expect(row.parent_id).to.eql(Number(pm.collectionVariables.get('internationalId'))));",
+              "if (pm.response.code === 201) pm.collectionVariables.set('detailId', String(row.id));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Городские экскурсии",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/tour-groups",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"name\": \"Городские экскурсии\", \"parent_id\": {{internationalId}}}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 201', () => pm.response.to.have.status(201));",
+              "const row = pm.response.json();",
+              "pm.test('Имя сохранено', () => pm.expect(row.name).to.eql(\"Городские экскурсии\"));",
+              "pm.test('Родитель сохранён', () => pm.expect(row.parent_id).to.eql(Number(pm.collectionVariables.get('internationalId'))));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Горнолыжные туры",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/tour-groups",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"name\": \"Горнолыжные туры\", \"parent_id\": {{internationalId}}}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 201', () => pm.response.to.have.status(201));",
+              "const row = pm.response.json();",
+              "pm.test('Имя сохранено', () => pm.expect(row.name).to.eql(\"Горнолыжные туры\"));",
+              "pm.test('Родитель сохранён', () => pm.expect(row.parent_id).to.eql(Number(pm.collectionVariables.get('internationalId'))));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Активный отдых",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/tour-groups",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"name\": \"Активный отдых\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 201', () => pm.response.to.have.status(201));",
+              "const row = pm.response.json();",
+              "pm.test('Имя сохранено', () => pm.expect(row.name).to.eql(\"Активный отдых\"));",
+              "if (pm.response.code === 201) pm.collectionVariables.set('activeId', String(row.id));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Пешие походы",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/tour-groups",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"name\": \"Пешие походы\", \"parent_id\": {{activeId}}}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 201', () => pm.response.to.have.status(201));",
+              "const row = pm.response.json();",
+              "pm.test('Имя сохранено', () => pm.expect(row.name).to.eql(\"Пешие походы\"));",
+              "pm.test('Родитель сохранён', () => pm.expect(row.parent_id).to.eql(Number(pm.collectionVariables.get('activeId'))));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Велотуры",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/tour-groups",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"name\": \"Велотуры\", \"parent_id\": {{activeId}}}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 201', () => pm.response.to.have.status(201));",
+              "const row = pm.response.json();",
+              "pm.test('Имя сохранено', () => pm.expect(row.name).to.eql(\"Велотуры\"));",
+              "pm.test('Родитель сохранён', () => pm.expect(row.parent_id).to.eql(Number(pm.collectionVariables.get('activeId'))));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Получить список групп",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/tour-groups?size=100"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('Есть созданные группы', () => pm.expect(pm.response.json().rows.map(row => row.name)).to.include.members([\"Туры по России\", \"Зарубежные туры\", \"Пляжный отдых\", \"Городские экскурсии\", \"Горнолыжные туры\", \"Активный отдых\", \"Пешие походы\", \"Велотуры\"]));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Получить дочернюю группу по ID",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/tour-groups/{{detailId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('Найдена дочерняя группа', () => pm.expect(pm.response.json().name).to.eql('Пляжный отдых'));"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
